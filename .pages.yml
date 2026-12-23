@@ -1,0 +1,47 @@
+# Pages CMS: edit news and promotions at https://app.pagescms.org
+media:
+  input: images/news
+  output: /images/news
+
+content:
+  - name: news
+    label: News and promotions
+    type: file
+    path: content/news.json
+    format: json
+    list: true
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: type
+        label: Type
+        type: select
+        required: true
+        options:
+          values: [News, Promotion]
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: summary
+        label: Summary
+        type: text
+        required: true
+      - name: image
+        label: Image
+        type: image
+      - name: link
+        label: Link
+        description: A web address, or #contact for the enquiry form
+        type: string
+      - name: linkLabel
+        label: Link text
+        type: string
+      - name: published
+        label: Show on the website
+        type: boolean
+        default: true

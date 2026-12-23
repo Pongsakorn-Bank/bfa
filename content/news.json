@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Partner with BFA for the 2026/27 season",
+    "type": "News",
+    "date": "2026-08-05",
+    "summary": "Sponsorship is open to brands that want to support youth football in Bangkok, with visibility at events and on social media all year.",
+    "image": "/images/moment-5.jpg",
+    "link": "#contact",
+    "linkLabel": "Ask about sponsorship",
+    "published": true
+  },
+  {
+    "title": "Try a session before you join",
+    "type": "Promotion",
+    "date": "2026-12-23",
+    "summary": "Tell us your child's age group and we will suggest a session to try.",
+    "image": "/images/moment-4.jpg",
+    "link": "#contact",
+    "linkLabel": "Request a trial",
+    "published": true
+  },
+  {
+    "title": "Holiday football camps",
+    "type": "Promotion",
+    "date": "2026-12-22",
+    "summary": "Football days for the school breaks. Ask us about dates and places for the next camp.",
+    "image": "/images/moment-3.jpg",
+    "link": "#contact",
+    "linkLabel": "Ask about camps",
+    "published": true
+  }
+]
