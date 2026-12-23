@@ -108,6 +108,9 @@ h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance}
 .feature div{position:relative;width:100%;padding:56px 20px 18px;background:linear-gradient(transparent,rgba(6,13,58,.9) 50%)}
 .feature h3{font-size:22px;font-weight:600}.feature.big h3{font-size:34px}
 .feature p{color:var(--pale);max-width:34em}
+.play{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.play img{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:12px}
+.play h3{font-size:20px;font-weight:600}.play p{color:var(--pale)}.play a:hover h3{text-decoration:underline}
 .results{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .result{background:var(--navy);border:1px solid var(--line);border-radius:10px;padding:18px;text-align:center}
 .result p{color:var(--pale)}
@@ -152,7 +155,7 @@ footer p{color:var(--pale)}
   .slide{height:640px}.slide .art{width:100%;top:84px;height:250px}
   .copy h1,.copy h2{font-size:42px}
   .copy p{font-size:18px}
-  .programmes,.results,aside,.partner .wrap{grid-template-columns:minmax(0,1fr)}
+  .programmes,.play,.results,aside,.partner .wrap{grid-template-columns:minmax(0,1fr)}
   .feature.big{min-height:320px}
   .stack{gap:56px}
   .names a,.names a:nth-child(n+4){grid-column:span 3}
@@ -174,6 +177,7 @@ footer p{color:var(--pale)}
     <a href="#moments">Moments</a>
     <a href="#programmes">Programmes</a>
     <a href="#results">Results</a>
+    <a href="#play">Play in 3D</a>
     <a href="#partners">Partners</a>
   </nav>
   <a class="btn red" href="#trial">Book a trial</a>
@@ -217,6 +221,15 @@ footer p{color:var(--pale)}
         <a class="feature big" href="#trial"><svg class="art" data-art="3"></svg><img src="images/training.jpg" alt=""><div><h3>Weekly training</h3><p>Regular sessions grouped by age, so players learn alongside teammates at their stage.</p></div></a>
         <a class="feature" href="#trial"><svg class="art" data-art="1"></svg><img src="images/camp.jpg" alt=""><div><h3>Holiday camps</h3><p>Football days during school breaks.</p></div></a>
         <a class="feature" href="#trial"><svg class="art" data-art="4"></svg><img src="images/afl.jpg" alt=""><div><h3>AFL matches</h3><p>Put training to use on match day.</p></div></a>
+      </div>
+    </section>
+
+    <section id="play">
+      <div class="bar"><h2>Play in 3D</h2></div>
+      <div class="play">
+        <a href="3d.html#penalty"><img src="images/3d-penalty.jpg" alt="" width="640" height="480"><h3>Take a penalty</h3><p>Five shots against the keeper.</p></a>
+        <a href="3d.html#tactics"><img src="images/3d-tactics.jpg" alt="" width="640" height="480"><h3>Tactics table</h3><p>Watch a move from any side.</p></a>
+        <a href="3d.html#player"><img src="images/3d-player.jpg" alt="" width="640" height="480"><h3>Make your player</h3><p>Choose a shirt, name and number.</p></a>
       </div>
     </section>
 
