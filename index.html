@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BFA Academy | Bangkok Football Academy</title>
+<meta name="description" content="Youth football training, holiday camps and matches in Bangkok.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#060d3a; --navy:#0c1758; --panel:#14226f; --line:#33439a;
+  --royal:#1623e6; --red:#e3101a; --pale:#c6d0ff; --white:#fff;
+  --display:Kanit,"Noto Sans Thai",sans-serif; --body:Sarabun,"Noto Sans Thai",sans-serif;
+  --gutter:clamp(16px,4vw,56px);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{background:var(--deep);color:var(--white);font:400 17px/1.55 var(--body);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+ul{list-style:none;padding:0}
+h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.skip{position:absolute;left:-999px;z-index:30;background:#fff;color:var(--deep);padding:10px 16px}
+.skip:focus{left:12px;top:12px}
+.wrap{max-width:1320px;margin:auto;padding-inline:var(--gutter)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 24px;border-radius:99px;font:600 16px/1.2 var(--display);background:#fff;color:var(--deep);transition:background .15s}
+.btn:hover{background:var(--pale)}
+.btn.red{background:var(--red);color:#fff}.btn.red:hover{background:#bd0a13}
+
+/* header */
+.top{position:fixed;inset:16px 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-inline:var(--gutter);pointer-events:none}
+.top>*{pointer-events:auto}
+.logo{position:relative;width:64px;height:64px;border-radius:50%;background:#fff;color:var(--royal);display:grid;place-items:center;font:700 21px/1 var(--display);overflow:hidden;flex:none}
+.logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:6px}
+.nav{display:flex;gap:2px;background:#fff;color:var(--deep);border-radius:99px;padding:6px}
+.nav a{padding:10px 18px;border-radius:99px;font:500 16px/1.2 var(--display)}
+.nav a:hover{background:#e5e9ff}.nav a[aria-current]{background:var(--deep);color:#fff}
+.menu{display:none}
+
+/* hero */
+.hero{position:relative;background:var(--royal)}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar,.track::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:0 0 100%;scroll-snap-align:start;height:min(74vh,680px);min-height:520px;overflow:hidden;display:flex;align-items:flex-end}
+.slide:nth-child(2){background:#0b18a8}.slide:nth-child(3){background:var(--navy)}
+.slide .art{position:absolute;right:0;top:0;height:100%;width:54%}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide:has(img.ok)::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,13,58,.88),rgba(6,13,58,.1) 75%)}
+.copy{position:relative;z-index:2;width:100%;margin-block:0;padding-bottom:84px}
+.copy h1,.copy h2{font-size:clamp(44px,6.4vw,92px);font-weight:700;line-height:1;letter-spacing:-.02em;max-width:10.5em}
+.copy p{font-size:20px;max-width:32em;margin:18px 0 26px}
+.dots{position:absolute;bottom:26px;left:0;right:0;z-index:3;display:flex;justify-content:center;gap:4px}
+.dots button{padding:10px 5px}
+.dots i{display:block;width:10px;height:10px;border-radius:9px;background:#fff;opacity:.5;transition:width .25s}
+.dots [aria-current] i{width:44px;opacity:1}
+
+/* tactics art */
+.art{display:block;width:100%;height:100%}
+.art .p{fill:none;stroke:#fff;stroke-opacity:.26;stroke-width:2}
+.art .run{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:3 12}
+.art .pass{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round}
+.art .us{fill:#fff}.art .them{stroke:#ff4a52;stroke-width:7;stroke-linecap:round}
+.art .ball{fill:var(--red);stroke:#fff;stroke-width:4}
+@media (prefers-reduced-motion:no-preference){
+  .slide:first-child .pass{stroke-dasharray:1;animation:draw 1.1s .35s ease-in-out both}
+  @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
+
+/* week strip */
+.week{padding-block:34px 72px}
+.bar{display:flex;align-items:center;gap:18px;margin-bottom:22px;flex-wrap:wrap}
+.bar h2{font-size:30px;font-weight:600}
+.bar .push{margin-left:auto;display:flex;gap:8px;align-items:center}
+.filter{display:flex;gap:4px;flex-wrap:wrap}
+.filter button{padding:9px 16px;border-radius:99px;font:500 15px/1.2 var(--display);color:var(--pale)}
+.filter button:hover{background:var(--panel)}
+.filter [aria-pressed=true]{background:#fff;color:var(--deep)}
+.track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:4px}
+.session{flex:1 0 180px;scroll-snap-align:start;background:var(--navy);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.session[hidden]{display:none}
+.session div{padding:16px;flex:1}
+.session b{display:block;font:600 21px/1.2 var(--display);margin:4px 0}
+.session span{color:var(--pale)}
+.session a{text-align:center;padding:11px;border-top:1px solid var(--line);font:500 15px/1.2 var(--display)}
+.session a:hover{background:#fff;color:var(--deep)}
+
+/* main + sidebar */
+.hero+.week[hidden]+.cols{padding-top:64px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;align-items:start;padding-bottom:88px}
+.stack{display:grid;gap:76px;min-width:0}.stack>*{min-width:0}
+.arrow{width:42px;height:42px;border-radius:50%;background:#fff;color:var(--deep);display:grid;place-items:center}
+.arrow:disabled{background:var(--panel);color:#8f9de0;cursor:default}
+.arrow svg{width:18px;fill:none;stroke:currentColor;stroke-width:3}
+.moment{position:relative;flex:0 0 212px;height:350px;border-radius:10px;overflow:hidden;background:var(--royal);scroll-snap-align:start;display:flex;align-items:flex-end}
+.moment:nth-child(even){background:var(--panel)}
+.moment .art,.feature .art{position:absolute;inset:0}
+.moment img,.feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.moment p{position:relative;width:100%;padding:44px 14px 14px;font:600 17px/1.3 var(--display);background:linear-gradient(transparent,rgba(6,13,58,.92) 45%)}
+.moment time{display:block;font:400 15px/1.4 var(--body);color:var(--pale)}
+.programmes{display:grid;grid-template-columns:1.7fr 1fr;gap:12px}
+.feature:not(.big) .art{height:62%}
+.feature{position:relative;border-radius:10px;overflow:hidden;background:var(--panel);min-height:196px;display:flex;align-items:flex-end}
+.feature.big{grid-row:span 2;min-height:404px;background:var(--royal)}
+.feature div{position:relative;width:100%;padding:56px 20px 18px;background:linear-gradient(transparent,rgba(6,13,58,.9) 50%)}
+.feature h3{font-size:22px;font-weight:600}.feature.big h3{font-size:34px}
+.feature p{color:var(--pale);max-width:34em}
+.results{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.result{background:var(--navy);border:1px solid var(--line);border-radius:10px;padding:18px;text-align:center}
+.result p{color:var(--pale)}
+.result div{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;margin-top:8px;font:500 18px/1.2 var(--display)}
+.result strong{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums}
+aside{display:grid;gap:24px;position:sticky;top:104px}
+.trial{background:#fff;color:var(--deep);border-radius:14px;padding:24px}
+.trial h2,.contact h2{font-size:26px;font-weight:600}
+.trial label{display:block;font-weight:600;margin-top:14px}
+.trial input,.trial select{width:100%;height:46px;margin-top:4px;padding:0 12px;border:1px solid #7280c4;border-radius:6px;background:#fff}
+.trial :focus-visible{outline-color:var(--royal)}
+.trial .btn{width:100%;margin-top:20px}
+.trial small{display:block;font-size:15px;line-height:1.45;margin-top:10px;color:#3b4787}
+.contact{border:1px solid var(--line);border-radius:14px;padding:24px}
+.contact dt{color:var(--pale);margin-top:14px}
+.contact dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.contact a:hover,footer a:hover{text-decoration:underline}
+
+/* partners + footer */
+.partner{background:var(--royal);padding-block:64px}
+.partner .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;align-items:center}
+.partner h2{font-size:clamp(32px,4vw,52px);font-weight:700}
+.partner p{margin:14px 0 24px;max-width:32em}
+.names{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.names a{grid-column:span 2;background:#fff;color:var(--deep);min-height:84px;padding:10px;display:grid;place-items:center;text-align:center;border-radius:6px;font:600 17px/1.2 var(--display);overflow-wrap:anywhere}
+.names a:nth-child(n+4){grid-column:span 3}
+.names a:hover{background:var(--pale)}
+footer{padding-block:48px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer ul{display:flex;gap:24px;flex-wrap:wrap}
+footer p{color:var(--pale)}
+
+@media(max-width:1080px){
+  .cols{grid-template-columns:minmax(0,1fr)}
+  aside{grid-template-columns:1fr 1fr;position:static}
+  .menu{display:block;background:#fff;color:var(--deep);border-radius:99px;padding:12px 20px;font:600 16px/1.2 var(--display)}
+  .nav{display:none;position:absolute;top:74px;right:var(--gutter);flex-direction:column;border-radius:18px;min-width:210px}
+  .nav.open{display:flex}
+  .top .btn{margin-left:auto}
+}
+@media(max-width:700px){
+  .slide{height:640px}.slide .art{width:100%;top:84px;height:250px}
+  .copy h1,.copy h2{font-size:42px}
+  .copy p{font-size:18px}
+  .programmes,.results,aside,.partner .wrap{grid-template-columns:minmax(0,1fr)}
+  .feature.big{min-height:320px}
+  .stack{gap:56px}
+  .names a,.names a:nth-child(n+4){grid-column:span 3}
+  .names a{font-size:15px}
+  .names a:last-child{grid-column:span 6}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- Photos: drop files into images/ using the names below. A tactics drawing shows until the file exists. -->
+
+<header class="top">
+  <a class="logo" href="#home" aria-label="BFA Academy home">BFA<img src="images/logo.png" alt=""></a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="#home" aria-current="page">Home</a>
+    <a href="#training">Training</a>
+    <a href="#moments">Moments</a>
+    <a href="#programmes">Programmes</a>
+    <a href="#results">Results</a>
+    <a href="#partners">Partners</a>
+  </nav>
+  <a class="btn red" href="#trial">Book a trial</a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
+
+<main id="main">
+<section class="hero" id="home" aria-label="Featured">
+  <div class="slides" tabindex="0" aria-label="Featured stories">
+    <article class="slide"><svg class="art" data-art="0"></svg><img src="images/hero-1.jpg" alt="">
+      <div class="copy wrap"><h1>Learn the game. Play it together.</h1><p>Football training for young players in Bangkok, with coaches who stop to explain the next move.</p><a class="btn" href="#trial">Book a trial</a></div></article>
+    <article class="slide"><svg class="art" data-art="1"></svg><img src="images/hero-2.jpg" alt="">
+      <div class="copy wrap"><h2>School’s out. Boots on.</h2><p>Spend the holidays on the pitch at a BFA football camp.</p><a class="btn" href="#programmes">See the programmes</a></div></article>
+    <article class="slide"><svg class="art" data-art="2"></svg><img src="images/hero-3.jpg" alt="">
+      <div class="copy wrap"><h2>Back the 2026/27 season</h2><p>Put your brand beside a local youth football community.</p><a class="btn" href="#partners">Become a partner</a></div></article>
+  </div>
+  <div class="dots"></div>
+</section>
+
+<section class="week wrap" id="training">
+  <div class="bar"><h2>Training this week</h2>
+    <div class="filter push" role="group" aria-label="Filter by age group">
+      <button aria-pressed="true" data-f="all">All ages</button><button aria-pressed="false" data-f="U8">U8</button><button aria-pressed="false" data-f="U10">U10</button><button aria-pressed="false" data-f="U12">U12</button>
+    </div></div>
+  <div class="track" id="sessions"></div>
+</section>
+
+<div class="cols wrap">
+  <div class="stack">
+    <section id="moments">
+      <div class="bar"><h2>Moments</h2><div class="push">
+        <button class="arrow" data-dir="-1" aria-label="Previous moments"><svg viewBox="0 0 20 20"><path d="M13 3 6 10l7 7"/></svg></button>
+        <button class="arrow" data-dir="1" aria-label="More moments"><svg viewBox="0 0 20 20"><path d="m7 3 7 7-7 7"/></svg></button>
+        <a class="btn" href="https://www.instagram.com/bangkokfootballacademy/" target="_blank" rel="noopener">Instagram</a></div></div>
+      <div class="track" id="moment-track"></div>
+    </section>
+
+    <section id="programmes">
+      <div class="bar"><h2>Programmes</h2></div>
+      <div class="programmes">
+        <a class="feature big" href="#trial"><svg class="art" data-art="3"></svg><img src="images/training.jpg" alt=""><div><h3>Weekly training</h3><p>Regular sessions grouped by age, so players learn alongside teammates at their stage.</p></div></a>
+        <a class="feature" href="#trial"><svg class="art" data-art="1"></svg><img src="images/camp.jpg" alt=""><div><h3>Holiday camps</h3><p>Football days during school breaks.</p></div></a>
+        <a class="feature" href="#trial"><svg class="art" data-art="4"></svg><img src="images/afl.jpg" alt=""><div><h3>AFL matches</h3><p>Put training to use on match day.</p></div></a>
+      </div>
+    </section>
+
+    <section id="results">
+      <div class="bar"><h2>Match results</h2></div>
+      <div class="results" id="result-list"></div>
+    </section>
+  </div>
+
+  <aside>
+    <form class="trial" id="trial">
+      <h2>Book a trial</h2>
+      <label>Parent’s name<input name="parent" autocomplete="name" required></label>
+      <label>Player’s age<input name="age" type="number" min="3" max="18" inputmode="numeric" required></label>
+      <label>Interested in<select name="programme"><option>Weekly training</option><option>Holiday camp</option><option>AFL matches</option></select></label>
+      <button class="btn red">Write the email</button>
+      <small>Opens your email app with the details filled in. Nothing is sent until you press send.</small>
+    </form>
+    <section class="contact">
+      <h2>Talk to us</h2>
+      <dl><dt>English</dt><dd><a href="tel:+66992278817">099 227 8817</a></dd>
+      <dt>Thai and English</dt><dd><a href="tel:+66806056465">080 605 6465</a></dd>
+      <dt>Email</dt><dd><a href="mailto:bfaacademy.team@gmail.com">bfaacademy.team@gmail.com</a></dd></dl>
+    </section>
+  </aside>
+</div>
+
+<section class="partner" id="partners"><div class="wrap">
+  <div><h2>Help young players get their chance</h2><p>Partners are seen all year at our events, on social media and across the academy community.</p><a class="btn" href="mailto:bfaacademy.team@gmail.com?subject=BFA%20partnership%202026%2F27">Email about partnership</a></div>
+  <div class="names" id="partner-list"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>© 2026 BFA Academy, Bangkok</p>
+  <ul><li><a href="#training">Training</a></li><li><a href="#trial">Book a trial</a></li><li><a href="https://www.instagram.com/bangkokfootballacademy/" target="_blank" rel="noopener">Instagram</a></li></ul>
+</div></footer>
+
+<script>
+/* ---- Edit content here ---- */
+const sessions=[]; // section shows once filled, e.g. ['Mon','17:00','U8','Ball control']
+const moments=[ // dates from the academy's Instagram posts
+  ['22 Dec 2026','Working it out on the tactics board',5],['17 Dec 2026','Team talk on the grass',3],
+  ['11 Dec 2026','Huddle before kick-off',2],['9 Dec 2026','Arms round, heads in',4],['8 Dec 2026','Squad photo',0]];
+const results=[]; // section shows once filled, e.g. ['U12','Opponent name',3,1]
+const partners=['iloveunif','l56sports','voltofficial','yummycookeryschool','fixifoot'];
+
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+$('#sessions').innerHTML=sessions.map(([d,t,a,f])=>`<article class="session" data-age="${a}"><div><span>${d}, ${t}</span><b>${a}</b><span>${f}</span></div><a href="#trial" aria-label="Try the ${d} ${a} session">Try this session</a></article>`).join('');
+$('#moment-track').innerHTML=moments.map(([d,c,a],i)=>`<a class="moment" href="https://www.instagram.com/bangkokfootballacademy/" target="_blank" rel="noopener"><svg class="art" data-art="${a}"></svg><img src="images/moment-${i+1}.jpg" alt=""><p>${c}<time>${d}</time></p></a>`).join('');
+$('#result-list').innerHTML=results.map(([a,o,x,y])=>`<article class="result"><p>${a} friendly</p><div><span>BFA</span><strong>${x} - ${y}</strong><span>${o}</span></div></article>`).join('');
+$('#partner-list').innerHTML=partners.map(p=>`<a href="https://www.instagram.com/${p}/" target="_blank" rel="noopener">@${p}</a>`).join('');
+
+/* Hide sections that have no content yet, with their links */
+[['training',sessions],['results',results]].forEach(([id,list])=>{if(!list.length){$('#'+id).hidden=true;$$(`a[href="#${id}"]`).forEach(a=>(a.closest('li')||a).remove())}});
+
+/* Tactics drawings: us = players, them = opponents, pass = solid line, run = dotted line */
+const plays=[
+ {us:[[230,410],[350,260],[520,400],[600,170]],them:[[370,390],[440,150],[650,310]],pass:'M230 410 Q270 290 350 260 T600 170',run:'M520 400 Q640 420 690 260',ball:[600,170]},
+ {us:[[180,180],[400,120],[620,180],[400,430]],them:[[400,280]],pass:'M180 180 L400 120 L620 180 L400 430',run:'M400 430 Q220 380 180 215',ball:[400,430]},
+ {us:[[400,170],[530,250],[490,390],[310,390],[270,250]],them:[],pass:'M400 170 L530 250 L490 390 L310 390 L270 250 Z',run:'M400 300 L400 205',ball:[400,300]},
+ {us:[[200,430],[600,430]],them:[[280,330],[360,250],[440,330],[520,250]],pass:'M200 430 C250 220 330 420 380 300 S520 400 600 190',run:'M600 430 Q700 330 620 210',ball:[600,190]},
+ {us:[[250,400],[400,300],[550,400]],them:[[320,210],[480,210]],pass:'M250 400 L400 300 L400 110',run:'M550 400 Q560 240 460 120',ball:[400,110]},
+ {us:[[280,150],[520,220],[300,330],[500,430]],them:[[400,270]],pass:'M280 150 L520 220 L300 330 L500 430',run:'M280 150 Q200 260 265 330',ball:[500,430]}];
+$$('svg[data-art]').forEach(s=>{const k=plays[s.dataset.art];
+  s.setAttribute('viewBox','0 0 800 560');s.setAttribute('preserveAspectRatio','xMidYMid slice');s.setAttribute('aria-hidden','true');
+  s.innerHTML=`<path class="p" d="M0 60H800M0 510H800M400 60V510M120 60V510"/><circle class="p" cx="400" cy="285" r="95"/><path class="p" d="M800 150H665V420H800"/><path class="run" d="${k.run}"/><path class="pass" pathLength="1" d="${k.pass}"/>`
+  +k.us.map(([x,y])=>`<circle class="us" cx="${x}" cy="${y}" r="17"/>`).join('')
+  +k.them.map(([x,y])=>`<path class="them" d="M${x-12} ${y-12}l24 24m0-24-24 24"/>`).join('')
+  +`<circle class="ball" cx="${k.ball[0]}" cy="${k.ball[1]}" r="11"/>`});
+
+/* Photo slots: remove the image if the file is missing */
+$$('img').forEach(i=>{const done=()=>i.naturalWidth?i.classList.add('ok'):i.remove();i.complete?done():(i.onload=i.onerror=done)});
+
+/* Hero */
+const slides=$('.slides'),dots=$('.dots'),smooth=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+dots.innerHTML=$$('.slide').map((_,i)=>`<button aria-label="Show story ${i+1}"><i></i></button>`).join('');
+const mark=()=>{const n=Math.round(slides.scrollLeft/slides.clientWidth);[...dots.children].forEach((b,i)=>i===n?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));$$('.slide').forEach((s,i)=>s.inert=i!==n)};
+[...dots.children].forEach((b,i)=>b.onclick=()=>slides.scrollTo({left:i*slides.clientWidth,behavior:smooth}));
+slides.addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
+
+/* Moments */
+const mt=$('#moment-track'),arrows=$$('.arrow');
+const edge=()=>{arrows[0].disabled=mt.scrollLeft<8;arrows[1].disabled=mt.scrollLeft+mt.clientWidth>mt.scrollWidth-8};
+arrows.forEach(b=>b.onclick=()=>mt.scrollBy({left:b.dataset.dir*448,behavior:smooth}));
+mt.addEventListener('scroll',edge,{passive:true});addEventListener('resize',edge);edge();
+
+/* Age filter, menu, trial email */
+$$('.filter button').forEach(b=>b.onclick=()=>{$$('.filter button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.session').forEach(s=>s.hidden=b.dataset.f!=='all'&&s.dataset.age!==b.dataset.f)});
+const menu=$('.menu'),nav=$('#nav'),toggle=o=>{nav.classList.toggle('open',o);menu.setAttribute('aria-expanded',o)};
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
+$('#trial').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+  location.href='mailto:bfaacademy.team@gmail.com?subject='+encodeURIComponent('Trial request: '+f.get('programme'))+'&body='+encodeURIComponent(`Hello BFA,\n\nI would like to book a trial.\n\nParent: ${f.get('parent')}\nPlayer's age: ${f.get('age')}\nInterested in: ${f.get('programme')}\n`)};
+</script>
+</body>
+</html>
