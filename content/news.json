@@ -1,5 +1,45 @@
 [
   {
+    "title": "Term 3 starts on 5 January",
+    "type": "News",
+    "date": "2026-12-24",
+    "summary": "Fourteen weeks of training and matchdays at BFA Bangna, until 10 April 2027. Registration opens soon.",
+    "image": "/images/news/term-3.jpg",
+    "link": "#schedule",
+    "linkLabel": "See the schedule",
+    "published": true
+  },
+  {
+    "title": "U11 at the Hanuman Cup",
+    "type": "News",
+    "date": "2026-12-11",
+    "summary": "Our U11 squad played at the Hanuman Cup, supporting each other and growing together.",
+    "image": "/images/news/hanuman-u11.jpg",
+    "link": "https://www.facebook.com/BFAfootballacademy",
+    "linkLabel": "See the photos on Facebook",
+    "published": true
+  },
+  {
+    "title": "U9 on the pitch",
+    "type": "News",
+    "date": "2026-12-09",
+    "summary": "Playing together and growing together at the Hanuman Cup.",
+    "image": "/images/news/hanuman-u9.jpg",
+    "link": "https://www.facebook.com/BFAfootballacademy",
+    "linkLabel": "See the photos on Facebook",
+    "published": true
+  },
+  {
+    "title": "A first cup for our U7s",
+    "type": "News",
+    "date": "2026-12-08",
+    "summary": "The U7 players took part in their first cup and came home with big memories.",
+    "image": "/images/news/hanuman-u7.jpg",
+    "link": "https://www.facebook.com/BFAfootballacademy",
+    "linkLabel": "See the photos on Facebook",
+    "published": true
+  },
+  {
     "title": "Partner with BFA for the 2026/27 season",
     "type": "News",
     "date": "2026-08-05",
@@ -17,7 +57,7 @@
     "image": "/images/news/trial.jpg",
     "link": "#contact",
     "linkLabel": "Request a trial",
-    "published": true
+    "published": false
   },
   {
     "title": "Holiday football camps",
@@ -27,6 +67,6 @@
     "image": "/images/news/camps.jpg",
     "link": "#contact",
     "linkLabel": "Ask about camps",
-    "published": true
+    "published": false
   }
 ]

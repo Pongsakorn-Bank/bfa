@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BFA | Youth football from U4 to U12</title>
 <meta name="description" content="BFA trains young players from U4 to U12, for families and international schools.">
-<link rel="preload" as="image" href="images/hero.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="images/hero-back.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="images/hero-team.webp" fetchpriority="high">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ysabeau+Office:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -42,11 +44,18 @@ header nav a{text-decoration:none;font-weight:500;padding:8px 0;border-bottom:1p
 .anchor{position:absolute;bottom:100vh;scroll-margin:0}
 .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .hero{position:absolute;inset:0;z-index:5;color:#fff;will-change:clip-path}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:0 0}
-.shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,11,48,.82),rgba(5,11,48,.58) 34%,rgba(5,11,48,0) 60%,rgba(5,11,48,0) 78%,rgba(5,11,48,.5))}
-.lead{position:absolute;inset:auto var(--gut) clamp(36px,7vh,76px);display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,420px);gap:24px 64px;align-items:end}
-h1{font-size:clamp(54px,8.4vw,138px);font-weight:300;line-height:.93;letter-spacing:-.03em}
-.lead p{font-size:21px;line-height:1.45;margin-bottom:24px}
+.shot{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;transform-origin:0 0;--mx:0;--my:0}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;transform-origin:50% 100%}
+/* three layers at three depths: scene, headline, players */
+.shot .back{transform:translate(calc(var(--mx)*-12px),calc(var(--my)*-6px)) scale(1.03)}
+.shot h1{transform:translate(calc(var(--mx)*6px),calc(var(--my)*3px))}
+.shot .team{transform:translate(calc(var(--mx)*20px),0) scale(1.035)}
+.veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,18,74,.78),rgba(8,18,74,.5) 45%,rgba(8,18,74,.2))}
+.shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,11,48,.92),rgba(5,11,48,.72) 17%,rgba(5,11,48,0) 40%)}
+.lead{position:absolute;inset:auto var(--gut) clamp(28px,4.5vh,52px);display:flex;justify-content:space-between;gap:20px 64px;align-items:center;flex-wrap:wrap}
+/* the line sits just above the players, who stand in front of it */
+h1{position:absolute;left:var(--gut);right:var(--gut);bottom:max(29.4vw,40.6vh);font-size:8.9vw;font-weight:300;line-height:.93;letter-spacing:-.03em;color:#fff}
+.lead p{font-size:21px;line-height:1.45;max-width:27em}
 .act{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
 
 .gallery{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,3.6vh,40px);padding-top:84px;color:var(--ink);background:#fff}
@@ -60,6 +69,24 @@ h1{font-size:clamp(54px,8.4vw,138px);font-weight:300;line-height:.93;letter-spac
 .frame{position:absolute;inset:0;margin:0;transition:transform .95s var(--ease),opacity .6s}
 .frame img{width:100%;height:100%;object-fit:cover;display:block;user-select:none}
 .cap{text-align:center;font-size:23px;min-height:1.6em}
+
+/* step into the photo */
+.step{padding:clamp(90px,14vh,150px) var(--gut) 0}
+.step .ghead{padding:0;gap:24px 80px;flex-wrap:wrap;margin-bottom:36px}.step .ghead p{font-size:21px;max-width:26em}
+.scene{position:relative}.scene canvas{display:block;width:100%;aspect-ratio:16/9;max-height:82vh;background:#1d4a2b url(images/moment-kick.jpg) 50%/cover;touch-action:pan-y;cursor:grab}
+.scene.ready canvas{background:none}
+.under{display:flex;justify-content:space-between;align-items:center;gap:14px 32px;flex-wrap:wrap;margin-top:22px}.under div{display:flex;gap:28px;align-items:center}
+.under .text{text-decoration:underline;text-decoration-thickness:1px;padding:10px 0}
+
+/* the season: a ring of pitch */
+.year{padding:clamp(120px,19vh,200px) var(--gut) clamp(60px,10vh,110px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:36px 72px;align-items:center}
+.year .soft{font-size:21px;margin:22px 0 30px;max-width:28em}
+.year canvas{display:block;width:100%;height:min(76vh,720px);touch-action:pan-y;cursor:grab;-webkit-mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000)}.year canvas:active{cursor:grabbing}.year>div:last-child{position:sticky;top:90px;align-self:start}
+.parts button{display:grid;grid-template-columns:1fr auto;gap:0 20px;align-items:baseline;width:100%;text-align:left;padding:10px 0;border-bottom:1px solid var(--rule);position:relative}
+.parts button b{font-size:25px;font-weight:400}.parts button span{color:var(--soft)}.parts button i{grid-column:1/-1;font-style:normal;color:var(--soft);font-size:18px}
+.parts button::after{content:"";position:absolute;left:0;bottom:-1px;width:100%;height:2px;background:#fff;transform:scaleX(0);transform-origin:0 0;transition:transform .5s var(--ease)}
+.parts [aria-pressed=true]::after{transform:none}.parts button:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.flagged{display:flex;gap:10px;align-items:center;margin-top:20px;font-size:18px}.flagged svg{width:16px;flex:none}
 
 /* journey: the pitch grows with the player */
 .journey{padding:clamp(110px,17vh,190px) var(--gut) 0}
@@ -78,6 +105,13 @@ h1{font-size:clamp(54px,8.4vw,138px);font-weight:300;line-height:.93;letter-spac
 .stage b{display:flex;flex-wrap:wrap;gap:.12em .24em;font-size:clamp(96px,11vw,176px);font-weight:300;line-height:.8;letter-spacing:-.05em}
 .stage h3{font-size:36px;margin:30px 0 12px}
 .stage p{font-size:21px;max-width:29em}
+
+.term{padding:clamp(120px,20vh,220px) var(--gut) 0;display:grid;grid-template-columns:1fr 1.25fr;gap:48px 96px;align-items:end}
+.term p{font-size:21px;margin:24px 0 32px;max-width:32em}.term div+div p{margin:28px 0 0}.term p b{font-weight:600;margin-right:10px}
+.term table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+.term th,.term td{padding:22px 20px 22px 0;border-bottom:1px solid var(--rule);font-size:21px;font-weight:400;line-height:1.35;vertical-align:baseline}
+.term thead th{font-size:18px;font-weight:600;padding-block:0 12px}.term tbody th{font-size:32px}.term td span{display:block;font-size:18px;color:var(--soft)}
+@media(min-width:901px){.items .top{position:sticky;top:110px}}
 
 .news{padding:clamp(120px,20vh,220px) var(--gut) clamp(100px,16vh,170px)}
 .nhead{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap;margin-bottom:52px}
@@ -122,9 +156,10 @@ footer{padding:0 var(--gut) 40px}
   header{gap:20px;padding-block:12px}header .btn{display:none}
   header nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#fff;color:var(--ink);padding:8px var(--gut) 24px}
   header nav.show{display:flex}header nav a{font-size:26px;padding:12px 0}
-  .lead,.about,.contact{grid-template-columns:minmax(0,1fr)}
-  .hero img{object-position:58% 50%}
+  .about,.contact,.term,.year{grid-template-columns:minmax(0,1fr)}
+  h1{font-size:min(20.5vw,150px)}
   .frames{--w:80vw;aspect-ratio:4/5}
+  .scene canvas{aspect-ratio:4/5}.year canvas{height:min(74vw,40vh)}.year{gap:20px}.year>div:first-child{display:contents}.year h2,.year .soft{margin-bottom:0}.year .soft{margin-top:0}.year>div:last-child{order:1}.year .parts{order:2}.year .flagged{order:3}.year>div:last-child{position:sticky;top:64px;z-index:2;background:var(--bg);transition:background-color .9s var(--ease);margin-inline:calc(var(--gut)*-1)}
   .ghead .ctrl output{display:none}
   .path{grid-template-columns:minmax(0,1fr);gap:0;margin-top:40px}
   .plan{order:-1;padding-top:0;height:42vh;top:64px;background:var(--bg);transition:background-color .9s var(--ease);z-index:2}.plan svg{height:38vh}
@@ -132,18 +167,18 @@ footer{padding:0 var(--gut) 40px}
   .items{grid-template-columns:minmax(0,1fr)}
   .rest .item{grid-template-columns:104px 1fr}
 }
-@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}.lead p{font-size:19px}}
+@media(max-width:560px){.term th,.term td{font-size:18px;padding-right:12px}.term tbody th{font-size:23px}.term thead th,.term td span{font-size:16px}form{grid-template-columns:minmax(0,1fr)}.lead p{font-size:19px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01ms!important}
   .open{height:auto}.pin{position:static;height:auto;overflow:hidden}.hero,.gallery{position:relative;inset:auto;height:100svh}.anchor{bottom:100svh}}
 </style>
 </head>
 <body>
 <a class="skip" href="#journey">Skip to content</a>
-<!-- Photos: replace images/hero.jpg and images/moment-1.jpg to moment-5.jpg, keeping the same names. -->
+<!-- Photos: replace images/moment-1.jpg to moment-5.jpg, keeping the same names. The opening photo has two layers: hero-back.jpg (scene) and hero-team.webp (players, transparent). -->
 <header>
   <a class="mark" href="#top"><img src="images/logo.png" alt="BFA home" width="250" height="326"></a>
   <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav" aria-label="Main"><a href="#moments">Moments</a><a href="#journey">Journey</a><a href="#news">News</a><a href="#contact">Contact</a></nav>
+  <nav id="nav" aria-label="Main"><a href="#moments">Moments</a><a href="#journey">Journey</a><a href="#season">Season</a><a href="#news">News</a><a href="#contact">Contact</a></nav>
   <a class="btn" href="#contact">Talk to us</a>
 </header>
 
@@ -152,12 +187,13 @@ footer{padding:0 var(--gut) 40px}
   <span class="anchor" id="moments"></span>
   <div class="pin">
     <div class="hero" id="hero">
-      <img src="images/hero.jpg" alt="BFA players and coaches lined up under the roof of a covered pitch">
+      <div class="shot"><img class="back" src="images/hero-back.jpg" alt=""><div class="veil"></div>
+        <h1>Football, taught properly.</h1>
+        <img class="team" src="images/hero-team.webp" alt="Thirteen BFA players on stage with their medals at the Hanuman Cup"></div>
       <div class="shade"></div>
       <div class="lead">
-        <h1>Football, taught properly.</h1>
-        <div><p>BFA trains players from U4 to U12, for families and for international schools.</p>
-        <div class="act"><a class="btn" href="#contact">Talk to us</a><a class="text" href="#journey">See the journey</a></div></div>
+        <p>BFA trains players from U4 to U12, for families and for international schools.</p>
+        <div class="act"><a class="btn" href="#contact">Talk to us</a><a class="text" href="#journey">See the journey</a></div>
       </div>
     </div>
     <div class="gallery" id="gallery" role="group" aria-roledescription="carousel" aria-label="Moments">
@@ -167,6 +203,12 @@ footer{padding:0 var(--gut) 40px}
       <p class="cap" id="cap" aria-live="polite"></p>
     </div>
   </div>
+</section>
+
+<section class="step" data-tone="white" aria-label="Step into the photo">
+  <div class="ghead"><h2>Step into the photo</h2><p class="soft">This is a real training photo, rebuilt in 3D. Look around the pitch, then help keep the ball up.</p></div>
+  <div class="scene" id="scene"><canvas tabindex="0" role="img" aria-label="A BFA player kicking a ball, in 3D. Use the arrow keys to look around."></canvas>
+    <div class="under"><p data-score role="status">The 3D view is loading.</p><div><button class="text" data-reset>Back to the photo</button><button class="btn" data-kick>Kick the ball</button></div></div></div>
 </section>
 
 <section class="journey" id="journey" data-tone="royal">
@@ -184,6 +226,29 @@ footer{padding:0 var(--gut) 40px}
   </div>
 </section>
 
+<section class="year" id="season" data-tone="ink">
+  <div><h2>One season, four terms</h2><p class="soft">The season is a ring of pitch, with one stripe of grass for each week of football. Turn it, or choose a term.</p>
+    <ol class="parts">
+      <li><button data-part aria-pressed="false"><b>Term 1</b><span>10 weeks</span><i>1 August to 9 October 2026</i></button></li>
+      <li><button data-part aria-pressed="false"><b>Term 2</b><span>10 weeks</span><i>10 October to 18 December 2026</i></button></li>
+      <li><button data-part aria-pressed="false"><b>Winter break</b><span></span><i>19 December 2026 to 3 January 2027</i></button></li>
+      <li><button data-part aria-pressed="false"><b>Term 3</b><span>14 weeks</span><i>4 January to 11 April 2027</i></button></li>
+      <li><button data-part aria-pressed="false"><b>Songkran break</b><span></span><i>12 to 18 April 2027</i></button></li>
+      <li><button data-part aria-pressed="false"><b>Term 4</b><span>12 weeks</span><i>19 April to 11 July 2027</i></button></li></ol>
+    <p class="flagged" id="today" hidden><svg viewBox="0 0 16 20" aria-hidden="true"><path d="M2 0v20" stroke="#fff" stroke-width="2"/><path d="M3 1l13 5-13 5z" fill="#e0141f"/></svg><span></span></p></div>
+  <div><canvas aria-hidden="true"></canvas></div>
+</section>
+
+<section class="term" id="schedule" data-tone="white">
+  <div><h2>Term 3 at BFA Bangna</h2><p class="soft">Fourteen weeks of training and matchdays, from 5 January to 10 April 2027. Registration opens soon. Add BFA on LINE to hear first.</p>
+    <a class="btn" href="https://lin.ee/GbY5PtX" target="_blank" rel="noopener">Add BFA on LINE</a></div>
+  <div><table><thead><tr><th scope="col">Group</th><th scope="col">Weekday</th><th scope="col">Saturday</th></tr></thead><tbody>
+    <tr><th scope="row">U4</th><td class="soft">No session</td><td>8:30 to 9:30 am</td></tr>
+    <tr><th scope="row">U6 and U8</th><td><span>Wednesday</span> 4:00 to 5:30 pm</td><td>8:30 to 9:30 am</td></tr>
+    <tr><th scope="row">U10 and U12</th><td><span>Tuesday</span> 4:30 to 6:00 pm</td><td>9:30 to 11:00 am</td></tr></tbody></table>
+    <p><b>Matchdays</b> 24 and 31 January, 7 and 28 February, 7 March</p></div>
+</section>
+
 <section class="news" id="news" data-tone="white">
   <div class="nhead"><h2>News and promotions</h2>
     <div class="tabs" role="group" aria-label="Show"><button aria-pressed="true" data-t="">All</button><button aria-pressed="false" data-t="News">News</button><button aria-pressed="false" data-t="Promotion">Promotions</button></div></div>
@@ -192,7 +257,7 @@ footer{padding:0 var(--gut) 40px}
 
 <section class="contact" id="contact" data-tone="ink">
   <div><h2>Talk to us</h2><p class="soft">Tell us about your school or your child, and a member of the BFA team will reply.</p>
-    <dl><dt>Owner</dt><dd><a href="tel:+66992278817">099 227 8817</a></dd><dt>Manager</dt><dd><a href="tel:+66806056465">080 605 6465</a></dd><dt>Email</dt><dd><a href="mailto:bangkokfrenchacademy@gmail.com">bangkokfrenchacademy@gmail.com</a></dd></dl></div>
+    <dl><dt>Owner</dt><dd><a href="tel:+66992278817">099 227 8817</a></dd><dt>Manager</dt><dd><a href="tel:+66806056465">080 605 6465</a></dd><dt>LINE</dt><dd><a href="https://lin.ee/GbY5PtX" target="_blank" rel="noopener">BFA Official</a></dd><dt>Email</dt><dd><a href="mailto:bangkokfrenchacademy@gmail.com">bangkokfrenchacademy@gmail.com</a></dd></dl></div>
   <form id="form">
     <fieldset class="wide"><legend>I am writing as</legend>
       <label class="role"><input type="radio" name="role" value="School" checked><span>A school</span></label><label class="role"><input type="radio" name="role" value="Parent"><span>A parent</span></label><label class="role"><input type="radio" name="role" value="Sponsor"><span>A sponsor</span></label></fieldset>
@@ -211,14 +276,14 @@ footer{padding:0 var(--gut) 40px}
 
 <footer>
   <div class="sponsors"><h2>Our sponsors and partners</h2><ul id="sponsors"></ul></div>
-  <div class="base"><p class="soft">© 2026 BFA</p><ul><li><a class="text" href="3d.html">Play in 3D</a></li><li><a class="text" href="https://www.instagram.com/bangkokfootballacademy/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+  <div class="base"><p class="soft">© 2026 BFA</p><ul><li><a class="text" href="3d.html">Play in 3D</a></li><li><a class="text" href="https://www.instagram.com/bangkokfootballacademy/" target="_blank" rel="noopener">Instagram</a></li><li><a class="text" href="https://www.facebook.com/BFAfootballacademy" target="_blank" rel="noopener">Facebook</a></li></ul></div>
 </footer>
 
 <script>
 /* ---- Settings ---- */
 const FORM_ENDPOINT=''; // Google Apps Script web app address (see integrations/lead-form.gs); empty = opens the visitor's email app
 const EMAIL='bangkokfrenchacademy@gmail.com';
-const moments=['Together before the whistle','Close control under pressure','A quiet word from the coach','Eyes on the ball','The best part of any session'];
+const moments=['Together before the whistle','Close control under pressure','A quiet word from the coach','A clean strike','The best part of any session'];
 const sponsors=[['iloveunif'],['l56sports'],['voltofficial'],['yummycookeryschool'],['fixifoot']]; // add a logo: ['iloveunif','images/sponsor-unif.png']
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
@@ -240,7 +305,7 @@ frames.onpointerup=e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;Math.abs
 frames.onpointercancel=()=>{sx=null;place()};
 
 /* Scroll: hero closes into the frame, header and page tone follow */
-const open=$('.open'),hero=$('#hero'),shot=$('#hero img'),lead=$('.lead'),shade=$('.shade'),head=$('header'),toned=$$('[data-tone]'),stages=$$('.stage');
+const open=$('.open'),hero=$('#hero'),shot=$('.shot'),title=$('h1'),veil=$('.veil'),lead=$('.lead'),shade=$('.shade'),head=$('header'),toned=$$('[data-tone]'),stages=$$('.stage');
 let busy=false;
 function scroll(){busy=false;
   const vh=innerHeight,vw=innerWidth,y=scrollY;
@@ -250,7 +315,7 @@ function scroll(){busy=false;
     hero.style.clipPath=`inset(${top*t}px ${(vw-left-r.width)*t}px ${(H-top-r.height)*t}px ${left*t}px)`;
     // keep the photo undistorted while its box changes shape
     const w=mix(vw,r.width,t),h=mix(H,r.height,t);shot.style.transform=`translate(${left*t}px,${top*t}px)`;shot.style.width=w+'px';shot.style.height=h+'px';
-    lead.style.opacity=clamp(1-p*2.6);lead.style.transform=`translateY(${-p*90}px)`;lead.inert=p>.35;shade.style.opacity=1-t;
+    lead.style.opacity=clamp(1-p*2.6);lead.style.transform=`translateY(${-p*90}px)`;lead.inert=p>.35;shade.style.opacity=veil.style.opacity=1-t;title.style.opacity=clamp(1-p*2.6);
     hero.style.opacity=clamp((1-p)/.1);hero.style.visibility=p>=1?'hidden':'';
   }
   const past=calm?y>vh*.8:y>(open.offsetHeight-vh)*.3;head.classList.toggle('solid',past);
@@ -266,6 +331,22 @@ let stage=-1;
 function setStage(i){stage=i;stages.forEach((s,j)=>s.classList.toggle('on',j===i));$('#zone').style.transform=`scale(${[.34,.64,1][i]})`;kids.forEach((c,j)=>{const q=sets[i][j]||[300,400];c.style.transform=`translate(${q[0]}px,${q[1]}px)`;c.style.opacity=sets[i][j]?1:0})}
 addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);addEventListener('load',ask);document.fonts?.ready.then(ask);scroll();
 $('#gallery').addEventListener('focusin',()=>{if(!calm&&hero.style.visibility!=='hidden')scrollTo({top:open.offsetHeight-innerHeight})});
+
+/* Opening photo: the layers follow the pointer */
+if(!calm&&matchMedia('(hover:hover)').matches){let mx=0,my=0,tx=0,ty=0,run=false;const ease=()=>{mx+=(tx-mx)*.08;my+=(ty-my)*.08;shot.style.setProperty('--mx',mx.toFixed(3));shot.style.setProperty('--my',my.toFixed(3));run=Math.abs(tx-mx)+Math.abs(ty-my)>.004;if(run)requestAnimationFrame(ease)};
+  hero.addEventListener('pointermove',e=>{tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1;if(!run){run=true;requestAnimationFrame(ease)}})}
+
+/* Season dates: change them here and in the list above */
+const season=[{term:1,weeks:10,from:'2026-08-01',to:'2026-10-09'},{term:2,weeks:10,from:'2026-10-10',to:'2026-12-18'},{name:'Winter break',play:'snow',color:'#dfe9ff',from:'2026-12-19',to:'2027-01-03'},{term:3,weeks:14,from:'2027-01-04',to:'2027-04-11'},{name:'Songkran break',play:'water',color:'#38bdf0',from:'2027-04-12',to:'2027-04-18'},{term:4,weeks:12,from:'2027-04-19',to:'2027-07-11'}];
+{const iso=new Date(Date.now()+7*36e5).toISOString().slice(0,10),i=season.findIndex(s=>iso>=s.from&&iso<=s.to),s=season[i],nx=season[i+1];
+  if(s){const long=new Date((s.term||!nx?s.to:nx.from)+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long'});
+    $('#today span').textContent=s.term?`Today we are in Term ${s.term}, which ends on ${long}.`:`Today we are on the ${s.name.replace('Winter','winter')}. Term ${nx.term} starts on ${long}.`;$('#today').hidden=false}}
+
+/* 3D scenes load only when the visitor gets close to them */
+const near=(q,start)=>new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();start($(q))}},{rootMargin:'900px'}).observe($(q));
+const plain=()=>{$('#scene .under').hidden=true};
+near('#scene',e=>import('./scenes.js').then(m=>m.photo(e)).catch(x=>{console.warn(x);plain()}));
+near('#season',e=>Promise.all([import('./scenes.js'),document.fonts?.load('300 230px "Ysabeau Office"')]).then(([m])=>m.season(e,season)).catch(x=>{console.warn(x);e.querySelector('canvas').hidden=true;$$('[data-part]').forEach(b=>b.disabled=true)}));
 
 /* News from the CMS file */
 const items=$('#items'),okUrl=u=>/^(https:\/\/|mailto:|tel:|#|[\w./-]+$)/i.test(u||'')&&!/^\/\//.test(u);let news=[];
