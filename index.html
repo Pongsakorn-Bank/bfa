@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bangkok Football Academy | Youth football from U4 to U12</title>
-<meta name="description" content="Bangkok Football Academy trains young players from U4 to U12, for families and international schools.">
+<title>BFA | Youth football from U4 to U12</title>
+<meta name="description" content="BFA trains young players from U4 to U12, for families and international schools.">
 <link rel="preload" as="image" href="images/hero.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,7 +32,7 @@ h2{font-size:clamp(42px,5.4vw,84px)}
 header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:36px;padding:18px var(--gut);color:#fff;transition:color .5s,background-color .5s}
 header.solid{color:var(--fg);background:var(--bg);transition:color .9s var(--ease),background-color .9s var(--ease)}
 .mark{position:relative;display:flex;align-items:center;gap:12px;margin-right:auto;text-decoration:none;font-size:21px;font-weight:500;line-height:1.1}
-.mark img{height:46px;width:auto}
+.mark img{height:64px;width:auto}
 header nav{display:flex;gap:32px}
 header nav a{text-decoration:none;font-weight:500;padding:8px 0;border-bottom:1px solid transparent}header nav a:hover{border-color:currentColor}
 .menu{display:none;font-weight:600;padding:10px 0}
@@ -43,7 +43,7 @@ header nav a{text-decoration:none;font-weight:500;padding:8px 0;border-bottom:1p
 .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .hero{position:absolute;inset:0;z-index:5;color:#fff;will-change:clip-path}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:0 0}
-.shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,11,48,.82),rgba(5,11,48,.42) 34%,rgba(5,11,48,0) 56%,rgba(5,11,48,0) 78%,rgba(5,11,48,.5))}
+.shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,11,48,.82),rgba(5,11,48,.58) 34%,rgba(5,11,48,0) 60%,rgba(5,11,48,0) 78%,rgba(5,11,48,.5))}
 .lead{position:absolute;inset:auto var(--gut) clamp(36px,7vh,76px);display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,420px);gap:24px 64px;align-items:end}
 h1{font-size:clamp(54px,8.4vw,138px);font-weight:300;line-height:.93;letter-spacing:-.03em}
 .lead p{font-size:21px;line-height:1.45;margin-bottom:24px}
@@ -75,7 +75,7 @@ h1{font-size:clamp(54px,8.4vw,138px);font-weight:300;line-height:.93;letter-spac
 .plan .ghost{opacity:.28;fill:none;stroke:currentColor;stroke-width:1}
 .stage{min-height:100vh;display:flex;flex-direction:column;justify-content:center;transition:opacity .6s}
 .js .stage:not(.on){opacity:.55}
-.stage b{font-size:clamp(120px,17vw,270px);font-weight:300;line-height:.8;letter-spacing:-.05em}
+.stage b{display:flex;flex-wrap:wrap;gap:.12em .24em;font-size:clamp(96px,11vw,176px);font-weight:300;line-height:.8;letter-spacing:-.05em}
 .stage h3{font-size:36px;margin:30px 0 12px}
 .stage p{font-size:21px;max-width:29em}
 
@@ -104,6 +104,8 @@ fieldset{border:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}legend{margin-b
 form label.f{font-weight:600}
 .f input,.f select,.f textarea{display:block;width:100%;margin-top:4px;padding:10px 0;font-weight:400;font-size:20px;border:0;border-bottom:1px solid #8b97dc;border-radius:0;background:transparent}
 .f :focus-visible{outline:0;border-color:#fff;box-shadow:0 2px 0 #fff}.f option{color:var(--ink)}
+.trap{position:absolute;left:-9999px}
+.btn:disabled{opacity:.6;cursor:default}
 .contact form p{font-size:17px;color:var(--soft)}
 
 footer{padding:0 var(--gut) 40px}
@@ -126,7 +128,7 @@ footer{padding:0 var(--gut) 40px}
   .ghead .ctrl output{display:none}
   .path{grid-template-columns:minmax(0,1fr);gap:0;margin-top:40px}
   .plan{order:-1;padding-top:0;height:42vh;top:64px;background:var(--bg);transition:background-color .9s var(--ease);z-index:2}.plan svg{height:38vh}
-  .stage{min-height:52vh}.stage b{font-size:120px}.stage h3{font-size:30px;margin-top:20px}
+  .stage{min-height:52vh}.stage b{font-size:min(25vw,110px)}.stage h3{font-size:30px;margin-top:20px}
   .items{grid-template-columns:minmax(0,1fr)}
   .rest .item{grid-template-columns:104px 1fr}
 }
@@ -139,7 +141,7 @@ footer{padding:0 var(--gut) 40px}
 <a class="skip" href="#journey">Skip to content</a>
 <!-- Photos: replace images/hero.jpg and images/moment-1.jpg to moment-5.jpg, keeping the same names. -->
 <header>
-  <a class="mark" href="#top"><img src="images/logo.png" alt="" onerror="this.remove()"><span>Bangkok Football Academy</span></a>
+  <a class="mark" href="#top"><img src="images/logo.png" alt="BFA home" width="250" height="326"></a>
   <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main"><a href="#moments">Moments</a><a href="#journey">Journey</a><a href="#news">News</a><a href="#contact">Contact</a></nav>
   <a class="btn" href="#contact">Talk to us</a>
@@ -150,11 +152,11 @@ footer{padding:0 var(--gut) 40px}
   <span class="anchor" id="moments"></span>
   <div class="pin">
     <div class="hero" id="hero">
-      <img src="images/hero.jpg" alt="A BFA squad standing arm in arm on the pitch at dusk">
+      <img src="images/hero.jpg" alt="BFA players and coaches lined up under the roof of a covered pitch">
       <div class="shade"></div>
       <div class="lead">
         <h1>Football, taught properly.</h1>
-        <div><p>Bangkok Football Academy trains players from U4 to U12, for families and for international schools.</p>
+        <div><p>BFA trains players from U4 to U12, for families and for international schools.</p>
         <div class="act"><a class="btn" href="#contact">Talk to us</a><a class="text" href="#journey">See the journey</a></div></div>
       </div>
     </div>
@@ -168,12 +170,12 @@ footer{padding:0 var(--gut) 40px}
 </section>
 
 <section class="journey" id="journey" data-tone="royal">
-  <div class="about"><h2>The BFA journey</h2><p class="soft">Children do not learn football all at once. We train them in three stages, and the pitch, the group and the ideas grow as they do.</p></div>
+  <div class="about"><h2>The BFA journey</h2><p class="soft">Children do not learn football all at once. Our five age groups train in three stages, and the pitch, the group and the ideas grow as they do.</p></div>
   <div class="path">
     <ol>
-      <li class="stage" data-stage="0"><b>U4</b><h3>Fall in love with the ball</h3><p class="soft">Short, playful sessions. Children learn to run, stop, turn and kick, and to enjoy being part of a group.</p></li>
-      <li class="stage" data-stage="1"><b>U8</b><h3>Build the skills</h3><p class="soft">Dribbling, passing and shooting, practised in small games so every player has plenty of time on the ball.</p></li>
-      <li class="stage" data-stage="2"><b>U12</b><h3>Understand the game</h3><p class="soft">Positions, decisions and teamwork. Players learn to read a match and take responsibility for each other.</p></li>
+      <li class="stage" data-stage="0"><b>U4</b><h3>Fall in love with the ball</h3><p class="soft">Fun comes first. Children get moving and stay active through games and activities with a ball.</p></li>
+      <li class="stage" data-stage="1"><b><span>U6</span> <span>U8</span></b><h3>Learn the basics</h3><p class="soft">U6 and U8 train together. They practise the basics of football and begin to understand the game, and sessions stay fun.</p></li>
+      <li class="stage" data-stage="2"><b><span>U10</span> <span>U12</span></b><h3>Play the real game</h3><p class="soft">U10 and U12 train together. They learn how football is played and use it on the pitch in competition, with teamwork, a fighting spirit and a football mentality.</p></li>
     </ol>
     <div class="plan" aria-hidden="true"><svg viewBox="0 0 600 800">
       <rect class="ghost" x="20" y="20" width="560" height="760"/>
@@ -190,16 +192,17 @@ footer{padding:0 var(--gut) 40px}
 
 <section class="contact" id="contact" data-tone="ink">
   <div><h2>Talk to us</h2><p class="soft">Tell us about your school or your child, and a member of the BFA team will reply.</p>
-    <dl><dt>English</dt><dd><a href="tel:+66992278817">099 227 8817</a></dd><dt>Thai and English</dt><dd><a href="tel:+66806056465">080 605 6465</a></dd><dt>Email</dt><dd><a href="mailto:bfaacademy.team@gmail.com">bfaacademy.team@gmail.com</a></dd></dl></div>
+    <dl><dt>Owner</dt><dd><a href="tel:+66992278817">099 227 8817</a></dd><dt>Manager</dt><dd><a href="tel:+66806056465">080 605 6465</a></dd><dt>Email</dt><dd><a href="mailto:bangkokfrenchacademy@gmail.com">bangkokfrenchacademy@gmail.com</a></dd></dl></div>
   <form id="form">
     <fieldset class="wide"><legend>I am writing as</legend>
       <label class="role"><input type="radio" name="role" value="School" checked><span>A school</span></label><label class="role"><input type="radio" name="role" value="Parent"><span>A parent</span></label><label class="role"><input type="radio" name="role" value="Sponsor"><span>A sponsor</span></label></fieldset>
     <label class="f">Your name<input name="name" autocomplete="name" required></label>
     <label class="f">Email<input name="email" type="email" autocomplete="email" required></label>
     <label class="f" data-for="School Sponsor"><span id="orgl">School name</span><input name="organisation" autocomplete="organization" required></label>
-    <label class="f" data-for="Parent" hidden>Age group<select name="age" disabled><option>U4</option><option>U8</option><option>U12</option></select></label>
+    <label class="f" data-for="Parent" hidden>Age group<select name="age" disabled><option>U4</option><option>U6</option><option>U8</option><option>U10</option><option>U12</option></select></label>
     <label class="f">Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label>
     <label class="f wide">How can we help?<textarea name="message" rows="3" required></textarea></label>
+    <label class="trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
     <div class="wide"><button class="btn" id="send">Write the email</button></div>
     <p class="wide" id="note" role="status">This opens your email app with everything filled in. Nothing is sent until you press send there.</p>
   </form>
@@ -208,14 +211,14 @@ footer{padding:0 var(--gut) 40px}
 
 <footer>
   <div class="sponsors"><h2>Our sponsors and partners</h2><ul id="sponsors"></ul></div>
-  <div class="base"><p class="soft">© 2026 Bangkok Football Academy</p><ul><li><a class="text" href="3d.html">Play in 3D</a></li><li><a class="text" href="https://www.instagram.com/bangkokfootballacademy/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+  <div class="base"><p class="soft">© 2026 BFA</p><ul><li><a class="text" href="3d.html">Play in 3D</a></li><li><a class="text" href="https://www.instagram.com/bangkokfootballacademy/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
 </footer>
 
 <script>
 /* ---- Settings ---- */
-const FORM_ENDPOINT=''; // paste a form service address here to receive enquiries directly; empty = opens the visitor's email app
-const EMAIL='bfaacademy.team@gmail.com';
-const moments=['Together before the first whistle','One player, one ball','The coach explains the next move','Close control, one cone at a time','The best part of any session'];
+const FORM_ENDPOINT=''; // Google Apps Script web app address (see integrations/lead-form.gs); empty = opens the visitor's email app
+const EMAIL='bangkokfrenchacademy@gmail.com';
+const moments=['Together before the whistle','Close control under pressure','A quiet word from the coach','Eyes on the ball','The best part of any session'];
 const sponsors=[['iloveunif'],['l56sports'],['voltofficial'],['yummycookeryschool'],['fixifoot']]; // add a logo: ['iloveunif','images/sponsor-unif.png']
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
@@ -281,12 +284,19 @@ $$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.set
 
 /* Enquiry form */
 const form=$('#form'),note=$('#note'),send=$('#send');
-if(FORM_ENDPOINT){send.textContent='Send enquiry';note.textContent='We only use these details to reply to you.'}
+if(FORM_ENDPOINT){send.textContent='Send enquiry';note.textContent='We save these details in our enquiry list and use them only to reply to you.'}
 form.addEventListener('change',()=>{const role=form.role.value;$$('[data-for]').forEach(l=>{const on=l.dataset.for.includes(role);l.hidden=!on;l.querySelector('input,select').disabled=!on});$('#orgl').textContent=role==='School'?'School name':'Company name'});
+const mailLink=d=>{const lines=[['Name',d.name],['Email',d.email],['Phone',d.phone],['Organisation',d.organisation],['Age group',d.age]].filter(x=>x[1]).map(x=>x.join(': ')).join('\n');
+  return`mailto:${EMAIL}?subject=${encodeURIComponent(`${d.role} enquiry from ${d.name}`)}&body=${encodeURIComponent(d.message+'\n\n'+lines)}`};
 form.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(form));
-  if(!FORM_ENDPOINT){const lines=[['Name',d.name],['Email',d.email],['Phone',d.phone],['Organisation',d.organisation],['Age group',d.age]].filter(x=>x[1]).map(x=>x.join(': ')).join('\n');
-    location.href=`mailto:${EMAIL}?subject=${encodeURIComponent(`${d.role} enquiry from ${d.name}`)}&body=${encodeURIComponent(d.message+'\n\n'+lines)}`;return}
-  send.disabled=true;try{const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});if(!r.ok)throw 0;form.reset();form.dispatchEvent(new Event('change'));note.textContent='Enquiry sent. We will reply by email.'}catch{note.textContent=`The enquiry was not sent. Try again, or email ${EMAIL}.`}send.disabled=false};
+  if(!FORM_ENDPOINT){location.href=mailLink(d);return}
+  send.disabled=true;send.textContent='Sending';
+  try{ // plain text keeps the request simple enough for Apps Script to accept from another site
+    const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d),signal:AbortSignal.timeout(25000)});
+    if(!(await r.json()).ok)throw 0;
+    form.reset();form.dispatchEvent(new Event('change'));note.textContent=`Enquiry sent. We will reply to ${d.email}.`;
+  }catch{note.replaceChildren('We could not confirm that your enquiry was sent. ',el('a',{href:mailLink(d),textContent:'Send it by email instead'}),'. Your answers are still in the form.')}
+  send.disabled=false;send.textContent='Send enquiry'};
 
 /* Sponsors, menu */
 $('#sponsors').append(...sponsors.map(([h,logo])=>el('li',{},el('a',{href:`https://www.instagram.com/${h}/`,target:'_blank',rel:'noopener'},logo?el('img',{src:logo,alt:h}):h))));
