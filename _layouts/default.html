@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }} | BFA</title>
+<meta name="description" content="{{ page.description | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+{% if page.noindex %}<meta name="robots" content="noindex,follow">{% else %}<meta name="robots" content="max-image-preview:large">{% endif %}
+<meta property="og:site_name" content="BFA">
+<meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+<meta property="og:title" content="{{ page.title | escape }}">
+<meta property="og:description" content="{{ page.description | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ page.image | default: '/images/hero-2.jpg' | absolute_url }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ '/images/logo.png' | relative_url }}">
+<link rel="alternate" type="application/atom+xml" title="BFA news" href="{{ '/news/feed.xml' | relative_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ysabeau+Office:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/news.css' | relative_url }}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header>
+  <a class="mark" href="{{ '/' | relative_url }}"><img src="{{ '/images/logo.png' | relative_url }}" alt="BFA home" width="307" height="400"></a>
+  <nav aria-label="Main"><a href="{{ '/#journey' | relative_url }}">Journey</a><a href="{{ '/#season' | relative_url }}">Season</a><a href="{{ '/news/' | relative_url }}" {% if page.url == '/news/' %}aria-current="page"{% endif %}>News</a><a href="{{ '/news/promotions/' | relative_url }}" {% if page.url == '/news/promotions/' %}aria-current="page"{% endif %}>Promotions</a></nav>
+  <a class="btn" href="{{ '/#contact' | relative_url }}">Talk to us</a>
+</header>
+<main id="main">
+{{ content }}
+</main>
+<footer>
+  <div class="ask"><h2>Train with BFA</h2><p>BFA is a youth football academy in Bangna, Bangkok, for players from U4 to U12.</p>
+    <p class="act"><a class="btn" href="https://lin.ee/GbY5PtX" rel="noopener">Add BFA on LINE</a><a class="text" href="tel:+66992278817">099 227 8817</a><a class="text" href="mailto:bangkokfrenchacademy@gmail.com">bangkokfrenchacademy@gmail.com</a></p></div>
+  <div class="base"><p>© 2026 BFA</p><p><a href="{{ '/' | relative_url }}">Home</a><a href="https://www.facebook.com/BFAfootballacademy" rel="noopener">Facebook</a><a href="https://www.instagram.com/bangkokfootballacademy/" rel="noopener">Instagram</a></p></div>
+</footer>
+</body>
+</html>

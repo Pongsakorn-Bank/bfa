@@ -1,47 +1,34 @@
-# Pages CMS: edit news and promotions at https://app.pagescms.org
+# Pages CMS: add news and promotions at https://app.pagescms.org
 media:
   input: images/news
   output: /images/news
 
 content:
-  - name: news
+  - name: posts
     label: News and promotions
-    type: file
-    path: content/news.json
-    format: json
-    list: true
+    type: collection
+    path: _posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, kind, date]
+      primary: title
+      sort: [date]
     fields:
-      - name: title
-        label: Title
-        type: string
-        required: true
-      - name: type
-        label: Type
-        type: select
-        required: true
-        options:
-          values: [News, Promotion]
-      - name: date
-        label: Date
-        type: date
-        required: true
-        options:
-          format: yyyy-MM-dd
-      - name: summary
-        label: Summary
-        type: text
-        required: true
-      - name: image
-        label: Image
-        type: image
-      - name: link
-        label: Link
-        description: A web address, or #contact for the enquiry form
-        type: string
-      - name: linkLabel
-        label: Link text
-        type: string
-      - name: published
-        label: Show on the website
-        type: boolean
-        default: true
+      - {name: title, label: Title, type: string, required: true}
+      - {name: date, label: Date, type: date, required: true}
+      - {name: kind, label: Type, type: select, required: true, default: News, options: {values: [News, Promotion]}}
+      - {name: description, label: "Summary (one or two sentences, shown in Google)", type: text, required: true}
+      - {name: image, label: Photo, type: image}
+      - {name: image_alt, label: What the photo shows, type: string}
+      - {name: body, label: Text, type: rich-text}
+      - name: faq
+        label: Questions and answers
+        type: object
+        list: true
+        fields:
+          - {name: q, label: Question, type: string}
+          - {name: a, label: Answer, type: text}
+      - {name: link, label: "Button link (web address, or /#contact for the form)", type: string}
+      - {name: link_label, label: Button text, type: string}
+      - {name: source, label: Facebook or Instagram post, type: string}
+      - {name: published, label: Show on the website, type: boolean, default: true}

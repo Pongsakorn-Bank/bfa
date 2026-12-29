@@ -1,0 +1,31 @@
+---
+layout: default
+---
+{% if page.kind == 'Promotion' %}{% assign section = 'Promotions' %}{% assign home = '/news/promotions/' %}{% else %}{% assign section = 'News' %}{% assign home = '/news/' %}{% endif %}
+<article>
+  <div class="top">
+    <p class="meta"><a href="{{ home | relative_url }}">{{ section }}</a> <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%-d %B %Y' }}</time></p>
+    <h1>{{ page.title }}</h1>
+    <p class="intro">{{ page.description }}</p>
+  </div>
+  {% if page.image %}<img class="cover" src="{{ page.image | relative_url }}" alt="{{ page.image_alt | escape }}" fetchpriority="high">{% endif %}
+  <div class="body">
+{{ content }}
+{% if page.faq %}<section class="faq"><h2>Questions and answers</h2>
+{% for x in page.faq %}<h3>{{ x.q }}</h3><p>{{ x.a }}</p>
+{% endfor %}</section>{% endif %}
+{% if page.link %}<p><a class="btn" href="{% if page.link contains ':' %}{{ page.link }}{% else %}{{ page.link | relative_url }}{% endif %}">{{ page.link_label | default: 'Find out more' }}</a></p>{% endif %}
+{% if page.source %}<p class="from">First shared on <a href="{{ page.source }}" rel="noopener">BFA's social media</a>.</p>{% endif %}
+  </div>
+</article>
+<aside class="more"><h2>More from BFA</h2><ul>
+{% assign shown = 0 %}{% for p in site.posts %}{% if p.url != page.url and shown < 3 %}{% assign shown = shown | plus: 1 %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a><span>{{ p.date | date: '%-d %B %Y' }}</span></li>
+{% endif %}{% endfor %}</ul></aside>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"NewsArticle","headline":{{ page.title | jsonify }},"description":{{ page.description | jsonify }},"image":[{{ page.image | default: '/images/hero-2.jpg' | absolute_url | jsonify }}],"datePublished":{{ page.date | date_to_xmlschema | jsonify }},"dateModified":{{ page.updated | default: page.date | date_to_xmlschema | jsonify }},"inLanguage":"en","mainEntityOfPage":{{ page.url | absolute_url | jsonify }},"author":{"@id":"https://pongsakorn-bank.github.io/bfa/#bfa"},"publisher":{"@id":"https://pongsakorn-bank.github.io/bfa/#bfa"}},
+{"@type":"SportsOrganization","@id":"https://pongsakorn-bank.github.io/bfa/#bfa","name":"BFA","alternateName":"BFA Academy","url":"https://pongsakorn-bank.github.io/bfa/","logo":"https://pongsakorn-bank.github.io/bfa/images/logo.png"},
+{% if page.faq %}{"@type":"FAQPage","mainEntity":[{% for x in page.faq %}{"@type":"Question","name":{{ x.q | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ x.a | jsonify }}}}{% unless forloop.last %},{% endunless %}{% endfor %}]},{% endif %}
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BFA","item":{{ '/' | absolute_url | jsonify }}},{"@type":"ListItem","position":2,"name":{{ section | jsonify }},"item":{{ home | absolute_url | jsonify }}},{"@type":"ListItem","position":3,"name":{{ page.title | jsonify }}}]}
+]}
+</script>

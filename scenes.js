@@ -101,20 +101,20 @@ function drops(n,size,color){
 }
 function winter(){
   const g=new THREE.Group(),ball=new THREE.SphereGeometry(1,20,14),snow=paint('#ffffff',.95),pine=paint('#1c6b47',.9),coal=paint('#141a33'),cone=new THREE.ConeGeometry(1,1,9);
-  for(const [x,z,a] of[[-.36,4.32,.24],[.4,4.25,.2],[-.3,3.05,.2],[.3,3.35,.26],[0,3.6,.22],[.02,4.45,.16],[-.38,3.75,.17]])put(g,ball,snow,x,0,z,a,a*.42,a);
-  for(const [x,z,h] of[[.27,3.12,.95],[.43,3.95,.68]]){put(g,new THREE.CylinderGeometry(.035,.045,.16,8),paint('#6b4630'),x,.08,z);for(let i=0;i<3;i++){const w=h*(.27-.065*i),y=.18+h*(.17+.24*i);put(g,cone,pine,x,y,z,w,h*.36,w);put(g,cone,snow,x,y+h*.1,z,w*.62,h*.19,w*.62)}}
+  for(let i=0;i<26;i++){const z=-5.1+i*.41,x=((i*37)%10)/10*.6-.3,a=.13+((i*13)%7)*.016;if(z<2.3||z>3.4)put(g,ball,snow,x,0,z,a,a*.42,a)}
+  for(const [x,z,h] of[[.2,-4.4,1.3],[-.22,-3.1,1],[.22,-1.7,1.15],[-.2,-.9,.8],[.24,1.1,.9],[-.2,4.4,.7]]){put(g,new THREE.CylinderGeometry(.035,.045,.16,8),paint('#6b4630'),x,.08,z);for(let i=0;i<3;i++){const w=h*(.27-.065*i),y=.18+h*(.17+.24*i);put(g,cone,pine,x,y,z,w,h*.36,w);put(g,cone,snow,x,y+h*.1,z,w*.62,h*.19,w*.62)}}
   // snowman with a BFA blue scarf
   const m=new THREE.Group();put(m,ball,snow,0,.17,0,.2);put(m,ball,snow,0,.43,0,.145);put(m,ball,snow,0,.645,0,.108);
   put(m,new THREE.TorusGeometry(.105,.03,10,24),paint('#1623e6'),0,.55,0).rotation.x=Math.PI/2;put(m,new THREE.BoxGeometry(.055,.17,.03),paint('#1623e6'),.06,.46,.135).rotation.z=.15;
   for(const x of[-.038,.038])put(m,ball,coal,x,.675,.097,.014);for(const y of[.4,.47])put(m,ball,coal,0,y,.143,.013);
   const nose=put(m,cone,paint('#f08a24'),0,.645,.15,.02,.11,.02);nose.rotation.x=Math.PI/2;
-  m.position.set(-.27,.02,3.6);m.rotation.y=.25;m.scale.setScalar(1.12);g.add(m);
-  const n=340,f=drops(n,.17,'#ffffff'),s=seeds(n),TOP=2.5;g.add(f.m);
-  return {g,zoom:f.zoom,step(t,k){for(let i=0;i<n;i++){const [a,b,c,d]=s[i],y=TOP*(1-((t*(.13+.09*d)+c)%1)),wide=1.15+k*.75;f.set(i,(a-.5)*wide+Math.sin(t*.9+d*20)*.07,y,2.7+b*1.95+Math.cos(t*.7+a*20)*.06)}
+  m.position.set(-.08,.02,1.75);m.rotation.y=.2;m.scale.setScalar(1.45);g.add(m);
+  const n=620,f=drops(n,.17,'#ffffff'),s=seeds(n),TOP=2.5;g.add(f.m);
+  return {g,zoom:f.zoom,step(t,k){for(let i=0;i<n;i++){const [a,b,c,d]=s[i],y=TOP*(1-((t*(.13+.09*d)+c)%1)),wide=1+k*1.6;f.set(i,(a-.5)*wide+Math.sin(t*.9+d*20)*.07,y,-5.4+b*10.8+Math.cos(t*.7+a*20)*.06)}
     f.m.geometry.setDrawRange(0,Math.round(n*(.4+.6*k)));f.done();m.rotation.z=Math.sin(t*2.2)*.05*k}};
 }
 function songkran(){
-  const g=new THREE.Group(),Z=3.5,silver=paint('#dfe6f2',.22,{metalness:.55}),water=paint('#4fc8f7',.12);
+  const g=new THREE.Group(),Z=.9,silver=paint('#dfe6f2',.22,{metalness:.55}),water=paint('#4fc8f7',.12);
   // the silver bowl used to scoop water
   const bowl=new THREE.LatheGeometry([[.001,0],[.1,.005],[.16,.06],[.205,.17],[.225,.185],[.215,.2],[.19,.18],[.14,.07],[.001,.03]].map(q=>new THREE.Vector2(...q)),36);silver.side=THREE.DoubleSide;put(g,bowl,silver,0,0,Z);
   const pool=put(g,new THREE.CircleGeometry(.185,30),water,0,.155,Z);pool.rotation.x=-Math.PI/2;
@@ -135,49 +135,58 @@ function songkran(){
     f.done();pool.position.y=.155+Math.sin(t*9)*.006}};
 }
 
-/* ---- The season as a ring of pitch: one mowing stripe for each week ---- */
+/* ---- The season as a football pitch: time runs from goal to goal, one mowing stripe for each week ---- */
 export function season(root,parts){
-  const canvas=root.querySelector('canvas'),buttons=[...root.querySelectorAll('[data-part]')],DAY=864e5,day=s=>Date.parse(s+'T00:00:00Z')/DAY,first=day(parts[0].from),TAU=Math.PI*2,at=d=>(d-first)/365*TAU;
-  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,100),ring=new THREE.Group(),R0=2.7,R1=4.6;scene.add(ring);
-  const sector=(a0,a1,r0,r1,h,color,y=0)=>{const n=Math.max(2,Math.ceil((a1-a0)*40)),p=[];for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;p.push([Math.sin(a)*r1,-Math.cos(a)*r1])}for(let i=n;i>=0;i--){const a=a0+(a1-a0)*i/n;p.push([Math.sin(a)*r0,-Math.cos(a)*r0])}
-    const g=new THREE.ExtrudeGeometry(new THREE.Shape(p.map(q=>new THREE.Vector2(...q))),{depth:h,bevelEnabled:false});g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color,roughness:.85}));m.position.y=y;return m};
-  const flat=(t,w,h,a,r,y)=>{const g=new THREE.Group(),m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(0,y,r);g.rotation.y=a;g.add(m);return g};
-  const word=t=>canvasTex(256,256,(g)=>{g.fillStyle='#fff';g.font='300 230px "Ysabeau Office",Optima,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,128,138)});
-  const H=.34,gap=.012;
-  const blocks=parts.map((p,i)=>{const g=new THREE.Group(),a0=at(day(p.from)),a1=at(day(p.to)+1);g.userData={a0,a1,mid:(a0+a1)/2,i};
-    if(p.term){for(let w=0;w<p.weeks;w++){const s=(a1-a0-gap*2)/p.weeks;g.add(sector(a0+gap+s*w,a0+gap+s*(w+1),R0,R1,H,w%2?'#2f9e4f':'#23843f'))}
-      const L=.035,y=H+.002,line=(...x)=>g.add(sector(...x,.004,'#ffffff',y));line(a0+.035,a1-.035,R1-.12,R1-.12+L);line(a0+.035,a1-.035,R0+.09,R0+.09+L);for(const a of[a0+.035,a1-.035-L/3.6])line(a,a+L/3.6,R0+.09,R1-.085);
-      g.add(flat(word(String(p.term)),1.35,1.35,(a0+a1)/2,3.62,H+.012))}
-    else{g.add(sector(a0+gap,a1-gap,R0,R1,.16,p.color));const fx=p.play==='snow'?winter():songkran();fx.g.position.y=.16;const turnTo=new THREE.Group();turnTo.rotation.y=(a0+a1)/2;turnTo.add(fx.g);g.add(turnTo);g.userData.fx=fx;g.userData.k=0}
-    ring.add(g);return g});
-  ring.add(sector(blocks.at(-1).userData.a1+gap,TAU-gap,R0,R1,.03,'#1d2a74'));
-  // today: a red pennant. The ball marks the part you are reading about.
-  const now=(Date.now()/DAY)+7/24,today=now>=first&&now<=day(parts.at(-1).to)+1?at(now):null; // Bangkok time
-  if(today!==null){const f=new THREE.Group(),pole=new THREE.Mesh(new THREE.CylinderGeometry(.022,.022,1.15,12),new THREE.MeshStandardMaterial({color:'#fff'})),t=new THREE.Shape([[0,0],[.52,-.17],[0,-.34]].map(p=>new THREE.Vector2(...p))),k=new THREE.Mesh(new THREE.ShapeGeometry(t),new THREE.MeshBasicMaterial({color:'#e0141f',side:2}));pole.position.y=.575;k.position.y=1.15;f.add(pole,k);f.position.set(Math.sin(today)*(R0+.16),.16,Math.cos(today)*(R0+.16));f.rotation.y=today;ring.add(f)}
-  const BR=.24,ball=new THREE.Mesh(new THREE.SphereGeometry(BR,36,24),new THREE.MeshStandardMaterial({roughness:.45,map:football([22,35,230],[255,255,255],[120,130,190])}));
-  const carrier=new THREE.Group();carrier.add(ball);ball.position.set(0,0,4.12);ring.add(carrier);
-  const sun=new THREE.DirectionalLight('#ffffff',2.6);sun.position.set(-4,8,5);scene.add(sun,new THREE.HemisphereLight('#dfe6ff','#1a2570',1.9));
+  const canvas=root.querySelector('canvas'),buttons=[...root.querySelectorAll('[data-part]')],DAY=864e5,day=s=>Date.parse(s+'T00:00:00Z')/DAY;
+  const L=18,W=11.2,H=.34,first=day(parts[0].from),days=day(parts.at(-1).to)+1-first,at=d=>(d-first)/days*L-L/2,LANE=2.85;
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,200);
+  const spans=parts.map(p=>[at(day(p.from)),at(day(p.to)+1)]);
+  // the whole pitch is painted once, then each part takes its own piece of it
+  const S=170,top=canvasTex(L*S,W*S,(g,w,h)=>{
+    parts.forEach((p,i)=>{const [a,b]=spans[i].map(x=>(x+L/2)*S);if(p.term)for(let k=0;k<p.weeks;k++){g.fillStyle=k%2?'#2f9e4f':'#23843f';g.fillRect(a+(b-a)*k/p.weeks,0,(b-a)/p.weeks+1,h)}else{g.fillStyle=p.color;g.fillRect(a,0,b-a,h)}});
+    const m=.3*S,box=(x,d,q)=>g.strokeRect(x,h/2-q/2,d,q),PW=w-2*m,k=PW/105;g.strokeStyle='#fff';g.lineWidth=.06*S;g.strokeRect(m,m,PW,h-2*m);
+    g.beginPath();g.moveTo(w/2,m);g.lineTo(w/2,h-m);g.stroke();g.beginPath();g.arc(w/2,h/2,9.15*k,0,7);g.stroke();
+    box(m,16.5*k,40.3*k*.92);box(w-m-16.5*k,16.5*k,40.3*k*.92);box(m,5.5*k,18.3*k);box(w-m-5.5*k,5.5*k,18.3*k);
+    g.fillStyle='#fff';for(const x of[w/2,m+11*k,w-m-11*k]){g.beginPath();g.arc(x,h/2,.07*S,0,7);g.fill()}
+    g.textAlign='center';g.textBaseline='middle';g.font=`600 ${.84*S}px "Ysabeau Office",Optima,sans-serif`;parts.forEach((p,i)=>{if(p.term)g.fillText('TERM '+p.term,(spans[i][0]+spans[i][1]+L)/2*S,(W/2+4.42)*S)})});
+  const base=new THREE.Mesh(new THREE.BoxGeometry(L+1.6,.1,W+1.4),paint('#101d6b',.95));base.position.y=-.06;scene.add(base);
+  const grass=new THREE.MeshStandardMaterial({map:top,roughness:.9});
+  const blocks=parts.map((p,i)=>{const g=new THREE.Group(),[a,b]=spans[i],w=b-a-.05,mid=(a+b)/2,geo=new THREE.BoxGeometry(w,H,W),uv=geo.attributes.uv,q=geo.attributes.position;
+    for(let k=8;k<12;k++)uv.setXY(k,(q.getX(k)+mid+L/2)/L,1-(q.getZ(k)+W/2)/W);
+    const side=paint(p.term?'#1f7a3a':p.color,.9),m=new THREE.Mesh(geo,[side,side,grass,side,side,side]);m.position.y=H/2;g.add(m);g.position.x=mid;g.userData={a,b,mid,k:0};
+    if(!p.term){const fx=p.play==='snow'?winter():songkran();fx.g.position.y=H;g.add(fx.g);g.userData.fx=fx}
+    scene.add(g);return g});
+  // goals
+  for(const [i,d] of[[0,-1],[parts.length-1,1]]){const g=new THREE.Group(),white=paint('#ffffff',.4),GW=1.9,GH=.95,GD=.6,bar=(x0,y0,z0,x1,y1,z1,q)=>{const v=new THREE.Vector3(x1-x0,y1-y0,z1-z0),m=new THREE.Mesh(new THREE.CylinderGeometry(q,q,v.length(),10),white);m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.normalize());g.add(m)};
+    for(const z of[-GW/2,GW/2]){bar(0,0,z,0,GH,z,.045);bar(0,GH,z,d*GD*.5,GH,z,.02);bar(d*GD*.5,GH,z,d*GD,0,z,.02)}bar(0,GH,-GW/2,0,GH,GW/2,.045);
+    const n=[],seg=(...p)=>n.push(...p),N=12;for(let k=0;k<=N;k++){const z=-GW/2+GW*k/N;seg(0,GH,z,d*GD*.5,GH,z,d*GD*.5,GH,z,d*GD,0,z)}for(let k=0;k<=6;k++){const y=GH*k/6,x=d*GD*(1-.5*k/6);seg(x,y,-GW/2,x,y,GW/2);for(const z of[-GW/2,GW/2])seg(0,y,z,x,y,z)}
+    const net=new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(n,3)),new THREE.LineBasicMaterial({color:'#dfe6ff',transparent:true,opacity:.55}));net.raycast=()=>{};g.add(net);
+    const u=blocks[i].userData;g.position.set((d<0?u.a+.3:u.b-.3)-u.mid,H,0);blocks[i].add(g)}
+  // today: a red pennant on the far touchline. The ball marks the part you are reading about.
+  const now=(Date.now()/DAY)+7/24,today=now>=first&&now<=first+days?at(now):null; // Bangkok time
+  const holds=x=>Math.max(0,blocks.findIndex(b=>x<b.userData.b));
+  if(today!==null){const f=new THREE.Group(),b=blocks[holds(today)],t=new THREE.Shape([[0,0],[.95,-.3],[0,-.6]].map(p=>new THREE.Vector2(...p)));put(f,new THREE.CylinderGeometry(.04,.04,2.1,12),paint('#ffffff'),0,1.05,0);const k=new THREE.Mesh(new THREE.ShapeGeometry(t),new THREE.MeshBasicMaterial({color:'#e0141f',side:2}));k.position.y=2.1;f.add(k);f.position.set(today-b.userData.mid,H,-W/2+.12);b.add(f)}
+  const BR=.32,ball=new THREE.Mesh(new THREE.SphereGeometry(BR,36,24),new THREE.MeshStandardMaterial({roughness:.45,map:football([22,35,230],[255,255,255],[120,130,190])}));scene.add(ball);
+  const sun=new THREE.DirectionalLight('#ffffff',2.5);sun.position.set(-5,10,7);scene.add(sun,new THREE.HemisphereLight('#dfe6ff','#1a2570',1.9));
 
-  let sel=-1,turn=0,goal=0,roll=0,rollGoal=0,drag=null;const wrap=a=>((a+Math.PI)%TAU+TAU)%TAU-Math.PI,rest=u=>u.a0+Math.min(.16,(u.a1-u.a0)/2);
-  function pick(i,spin=true){sel=i;const u=blocks[i].userData;if(spin)goal=turn+wrap(u.mid-turn);rollGoal=rest(u);buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}
-  const eye=new THREE.Vector3(),far=new THREE.Vector3(0,-.1,.5),close=new THREE.Vector3(0,.62,3.3),look=new THREE.Vector3();let zoom=0;
-  function draw(dt,t){const s=calm?1:1-Math.exp(-dt*4.5);
-    // breaks are short, so the camera moves in to show them
-    zoom+=((parts[sel].term||drag?0:1)-zoom)*(calm?1:1-Math.exp(-dt*3));cam.position.copy(eye);cam.zoom=1+zoom*1.05;cam.lookAt(look.lerpVectors(far,close,zoom));cam.updateProjectionMatrix();
-    blocks.forEach((b,i)=>{const u=b.userData;if(!u.fx)return;u.k+=((i===sel?1:0)-u.k)*s;u.fx.zoom(cam.zoom);u.fx.step(calm?7.3:t,u.k)});
-    turn+=(goal-turn)*s;ring.rotation.y=-turn;
-    const before=roll;roll+=(rollGoal-roll)*s;ball.rotation.x=0;ball.rotateOnWorldAxis(new THREE.Vector3(0,0,1),-(roll-before)*4.1/BR);carrier.rotation.y=roll;
-    let ground=.03;blocks.forEach((b,i)=>{b.position.y+=((i===sel?.36:0)-b.position.y)*s;const u=b.userData;if(roll>=u.a0&&roll<=u.a1)ground=b.position.y+(parts[i].term?H:.16)});
-    ball.position.y+=(ground+BR-ball.position.y)*(calm?1:1-Math.exp(-dt*14));r.render(scene,cam)}
-  const r=stage(canvas,draw,a=>{const k=Math.max(1,1.28/a);cam.aspect=a;eye.set(0,8.6*k,12.6*k)});
-  buttons.forEach((b,i)=>b.onclick=()=>pick(i));
+  let sel=0,whole=true,ratio=1,yaw=0,yawTo=0,drag=null,x=0;const eye=new THREE.Vector3(),look=new THREE.Vector3(0,0,.4),lookTo=new THREE.Vector3();let dist=0;
+  const rest=u=>u.b-u.a<1.2?u.mid:u.a+.75,all=root.querySelector('[data-all]');
+  const show=(i,w=false)=>{sel=i;whole=w;yawTo=0;buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));all.style.visibility=w?'hidden':''};
+  function draw(dt,t){const ease=v=>calm?1:1-Math.exp(-dt*v),s=ease(3.6),u=blocks[sel].userData,small=!parts[sel].term;
+    const far=Math.max(10.4/(.268*ratio)+4.2,21);
+    lookTo.set(whole?0:small?u.mid:u.mid*.93,whole?0:small?.75:.2,whole?.35:small?1.75:1);const want=whole?far:small?Math.max(12.5,8.5/ratio+4):Math.max(far*.6,(u.b-u.a)*1.15/(.268*ratio)+4.5);
+    look.lerp(lookTo,s);dist+=(want-dist)*s;yaw+=(yawTo-yaw)*ease(8);const tilt=.66;eye.set(Math.sin(yaw)*Math.cos(tilt),Math.sin(tilt),Math.cos(yaw)*Math.cos(tilt)).multiplyScalar(dist).add(look);cam.position.copy(eye);cam.lookAt(look);
+    const was=x;x+=(rest(u)-x)*s;ball.rotateOnWorldAxis(new THREE.Vector3(0,0,1),-(x-was)/BR);let ground=H;
+    blocks.forEach((b,i)=>{const v=b.userData;b.position.y+=((i===sel&&!whole?.4:0)-b.position.y)*s;if(x>=v.a&&x<v.b)ground=b.position.y+H;if(v.fx){v.k+=((i===sel&&!whole?1:0)-v.k)*s;v.fx.zoom(2.1);v.fx.step(calm?7.3:t,v.k)}});
+    ball.position.set(x,ball.position.y+(ground+BR-ball.position.y)*ease(14),LANE);r.render(scene,cam)}
+  const r=stage(canvas,draw,a=>{ratio=a;cam.aspect=a;cam.updateProjectionMatrix()});
+  buttons.forEach((b,i)=>b.onclick=()=>show(i,i===sel&&!whole));all.onclick=()=>show(sel,true);
   const ray=new THREE.Raycaster();
-  canvas.onpointerdown=e=>{drag={x:e.clientX,g:goal,moved:0};canvas.setPointerCapture(e.pointerId)};
-  canvas.onpointermove=e=>{if(!drag)return;const d=e.clientX-drag.x;drag.moved=Math.max(drag.moved,Math.abs(d));goal=drag.g-d*.0065;if(calm)turn=goal};
-  canvas.onpointerup=e=>{if(!drag)return;const {moved}=drag;drag=null;
-    if(moved<6){const b=canvas.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2),cam);
-      const hits=ray.intersectObjects(blocks,true)[0];if(hits){let o=hits.object;while(o&&!blocks.includes(o))o=o.parent;pick(blocks.indexOf(o))}return}
-    let near=0,min=9;blocks.forEach((b,i)=>{const u=b.userData,d=Math.max(0,Math.abs(wrap(u.mid-goal))-(u.a1-u.a0)/2);if(d<min){min=d;near=i}});pick(near)};
-  canvas.onpointercancel=()=>{if(drag){drag=null;pick(sel)}};
-  const start=today===null?0:Math.max(0,blocks.findIndex(b=>today<b.userData.a1));pick(start);turn=goal-(calm?0:1.2);roll=rollGoal;root.classList.add('ready');
+  canvas.onpointerdown=e=>{drag={x:e.clientX,yaw:yawTo,moved:0};canvas.setPointerCapture(e.pointerId)};
+  canvas.onpointermove=e=>{if(!drag)return;const d=e.clientX-drag.x;drag.moved=Math.max(drag.moved,Math.abs(d));yawTo=clamp(drag.yaw-d*.005,-1.1,1.1)};
+  canvas.onpointerup=e=>{if(!drag)return;const {moved}=drag;drag=null;if(moved>5)return;
+    const b=canvas.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2),cam);
+    let o=ray.intersectObjects(blocks,true)[0]?.object;while(o&&!blocks.includes(o))o=o.parent;if(o){const i=blocks.indexOf(o);show(i,i===sel&&!whole)}};
+  canvas.onpointercancel=()=>{drag=null};
+  show(today===null?0:holds(today),true);x=rest(blocks[sel].userData);ball.position.y=H+BR;dist=Math.max(10.4/(.268*ratio)+4.2,21);root.classList.add('ready');
 }

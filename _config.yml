@@ -1,0 +1,14 @@
+# GitHub Pages builds the news pages from this file, _layouts and _posts
+title: BFA
+description: Youth football academy in Bangna, Bangkok, for players from U4 to U12.
+url: https://pongsakorn-bank.github.io
+baseurl: /bfa
+timezone: Asia/Bangkok
+permalink: /news/:title/
+future: true
+plugins: [jekyll-sitemap, jekyll-feed]
+feed: {path: news/feed.xml}
+exclude: [integrations]
+defaults:
+  - scope: {path: "", type: posts}
+    values: {layout: post, kind: News}
